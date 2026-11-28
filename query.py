@@ -7,6 +7,8 @@ from ingest import MODEL_NAME, DB_PATH, COLLECTION
 model = SentenceTransformer(MODEL_NAME)
 collection = chromadb.PersistentClient(path=DB_PATH).get_collection(COLLECTION)
 
+
+
 # ''' this is what the baove line says
 #     client = chromadb.PersistentClient(path=DB_PATH)
 #     collection = client.get_collection(COLLECTION)
