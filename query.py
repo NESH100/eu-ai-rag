@@ -9,10 +9,13 @@ collection = chromadb.PersistentClient(path=DB_PATH).get_collection(COLLECTION)
 
 
 
+
+
 # ''' this is what the baove line says
 #     client = chromadb.PersistentClient(path=DB_PATH)
 #     collection = client.get_collection(COLLECTION)
 # '''
+
 
 
 def search(question, k=5):
