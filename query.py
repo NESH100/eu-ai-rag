@@ -4,6 +4,8 @@ from sentence_transformers import SentenceTransformer
 from ingest import MODEL_NAME, DB_PATH, COLLECTION
 
 
+
+
 model = SentenceTransformer(MODEL_NAME)
 collection = chromadb.PersistentClient(path=DB_PATH).get_collection(COLLECTION)
 

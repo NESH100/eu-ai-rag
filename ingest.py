@@ -8,6 +8,8 @@ DB_PATH = "chroma_db"
 COLLECTION = "eu_ai_act"
 
 
+
+
 def load_pages(path):
     """Read the PDF and return one entry per page: its number and its text."""
     doc = pymupdf.open(path)
@@ -84,5 +86,9 @@ if __name__ == "__main__":
     print("Pages:", len(pages), "| Chunks:", len(chunks))
     stored = store_chunks(chunks)
     print("Stored in ChromaDB:", stored)
+
+
+
+
 
 
