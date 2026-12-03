@@ -19,12 +19,12 @@ def load_pages(path):
     return pages
 
 
+
+
 def chunk_pages(pages, chunk_size=1000, overlap=200):
     """Cut every page into overlapping chunks. Each chunk remembers its page."""
     if overlap >= chunk_size:
         raise ValueError("Overlap must be smaller than chunk_size")
-
-
     chunks = []
     for p in pages:
         text = p["text"]
