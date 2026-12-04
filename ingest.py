@@ -59,9 +59,6 @@ def store_chunks(chunks):
     print("Embeddings shape:", embeddings.shape)
 
 
-
-
-
     client = chromadb.PersistentClient(path=DB_PATH)
     try:
         client.delete_collection(COLLECTION)
