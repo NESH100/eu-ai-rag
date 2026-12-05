@@ -8,8 +8,6 @@ DB_PATH = "chroma_db"
 COLLECTION = "eu_ai_act"
 
 
-
-
 def load_pages(path):
     """Read the PDF and return one entry per page: its number and its text."""
     doc = pymupdf.open(path)
@@ -17,8 +15,6 @@ def load_pages(path):
     for page in doc:
         pages.append({"page": page.number + 1, "text": page.get_text()})
     return pages
-
-
 
 
 def chunk_pages(pages, chunk_size=1000, overlap=200):
@@ -39,8 +35,6 @@ def chunk_pages(pages, chunk_size=1000, overlap=200):
                 })
             start += chunk_size - overlap
     return chunks
-
-
 
 
 def store_chunks(chunks):
@@ -84,8 +78,6 @@ if __name__ == "__main__":
     print("Pages:", len(pages), "| Chunks:", len(chunks))
     stored = store_chunks(chunks)
     print("Stored in ChromaDB:", stored)
-
-
 
 
 
