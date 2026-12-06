@@ -3,7 +3,6 @@ from sentence_transformers import SentenceTransformer
 
 from ingest import MODEL_NAME, DB_PATH, COLLECTION
 
-
 model = SentenceTransformer(MODEL_NAME)
 collection = chromadb.PersistentClient(path=DB_PATH).get_collection(COLLECTION)
 
@@ -33,6 +32,7 @@ if __name__ == "__main__":
         for i, h in enumerate(hits, 1):
             print(f"\n[{i}] page {h['page']}  similarity {h['similarity']:.2f}")
             print(h["text"][:300].replace("\n", " "))
+
 
 
 
