@@ -3,6 +3,9 @@ from sentence_transformers import SentenceTransformer
 
 from ingest import MODEL_NAME, DB_PATH, COLLECTION
 
+CUTOFF = 0.45   # provisional: gap between 0.36 (highest not-in-Act) and 0.54 (lowest in-Act)
+
+
 model = SentenceTransformer(MODEL_NAME)
 collection = chromadb.PersistentClient(path=DB_PATH).get_collection(COLLECTION)
 
