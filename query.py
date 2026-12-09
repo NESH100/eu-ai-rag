@@ -12,6 +12,8 @@ collection = chromadb.PersistentClient(path=DB_PATH).get_collection(COLLECTION)
 # '''
 
 
+
+
 def search(question, k=5):
     q = model.encode([question], normalize_embeddings=True).tolist()
     res = collection.query(query_embeddings=q, n_results=k)
@@ -19,6 +21,8 @@ def search(question, k=5):
     for text, meta, dist in zip(res["documents"][0], res["metadatas"][0], res["distances"][0]):
         hits.append({"page": meta["page"], "similarity": 1 - dist / 2, "text": text})
     return hits
+
+
 
 
 if __name__ == "__main__":
