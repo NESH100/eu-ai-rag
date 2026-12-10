@@ -1,9 +1,12 @@
 from dotenv import load_dotenv
 from google import genai
 
+from query import search, CUTOFF
+
 load_dotenv()
 
-MODEL = "gemini-4-hydrogen"   # copy the exact name from your working llm_hello.py
+MODEL = "gemini-4-hydrogen"   # same name that worked in llm_hello.py
+NOT_FOUND = "Not found in the source."
 
 client = genai.Client()
 
@@ -18,14 +21,26 @@ def build_prompt(question, hits):
     for i, h in enumerate(hits, 1):
         passages += f"[{i}] (page {h['page']})\n{h['text']}\n\n"
 
-    return f"""____
-____
-____
+    return f"""Answer the question using ONLY the passages below. Do not use any other knowledge.
+After every claim, cite the page it comes from, in this format: [p. 62].
+If the passages do not contain the answer, reply with exactly this sentence and nothing else: {NOT_FOUND}
 
 Passages:
 {passages}
 Question: {question}"""
 
+
+def answer(question):
+    hits = search(question)
+    print(f"[debug] best similarity {hits[0]['similarity']:.2f}, page {hits[0]['page']}, cutoff {CUTOFF}")
+    if hits[0]["similarity"] < CUTOFF:
+        return NOT_FOUND
+    return ask_llm(build_prompt(question, hits))
+
+
 if __name__ == "__main__":
-    fake_hits = [{"page": 62, "text": "Providers of high-risk AI systems shall ensure compliance."}]
-    print(build_prompt("What must providers do?", fake_hits))
+    while True:
+        question = input("\nQuestion (press Enter to quit): ").strip()
+        if not question:
+            break
+        print("\n" + answer(question))
