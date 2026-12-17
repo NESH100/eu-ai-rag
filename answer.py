@@ -45,8 +45,3 @@ if __name__ == "__main__":
             break
         print("\n" + answer(question))
 
-
-
-
-
-
