@@ -7,6 +7,7 @@ CUTOFF = 0.45   # provisional: gap between 0.36 (highest not-in-Act) and 0.54 (l
 
 
 
+
 model = SentenceTransformer(MODEL_NAME)
 collection = chromadb.PersistentClient(path=DB_PATH).get_collection(COLLECTION)
 
@@ -14,6 +15,7 @@ collection = chromadb.PersistentClient(path=DB_PATH).get_collection(COLLECTION)
 #     client = chromadb.PersistentClient(path=DB_PATH)
 #     collection = client.get_collection(COLLECTION)
 # '''
+
 
 
 def search(question, k=5):
