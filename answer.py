@@ -29,7 +29,6 @@ Passages:
 {passages}
 Question: {question}"""
 
-
 def answer(question):
     hits = search(question)
     print(f"[debug] best similarity {hits[0]['similarity']:.2f}, page {hits[0]['page']}, cutoff {CUTOFF}")
@@ -44,4 +43,10 @@ if __name__ == "__main__":
         if not question:
             break
         print("\n" + answer(question))
+
+
+
+
+
+
 
