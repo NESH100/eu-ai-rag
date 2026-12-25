@@ -8,3 +8,7 @@ client = genai.Client()
 interaction = client.interactions.create(model=MODEL, input="Say hello in five words.")
 print(interaction.output_text)
 
+
+
+
+
