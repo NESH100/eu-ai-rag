@@ -1,3 +1,5 @@
+import time
+
 from dotenv import load_dotenv
 from google import genai
 
@@ -5,15 +7,22 @@ from query import search, CUTOFF
 
 load_dotenv()
 
-MODEL = "gemini-4-hydrogen"   # same name that worked in llm_hello.py
+MODEL = "gemini-3.5-flash-lite"
 NOT_FOUND = "Not found in the source."
 
 client = genai.Client()
 
 
 def ask_llm(prompt):
-    interaction = client.interactions.create(model=MODEL, input=prompt)
-    return interaction.output_text
+    """Ask Gemini. Wait at most 60 seconds and try up to 3 times."""
+    for attempt in range(3):
+        try:
+            interaction = client.interactions.create(model=MODEL, input=prompt, timeout=60)
+            return interaction.output_text
+        except Exception as error:
+            print("[no answer, trying again]", error)
+            time.sleep(10)
+    raise SystemExit("Gemini is not answering. Try again later.")
 
 
 def build_prompt(question, hits):
@@ -29,6 +38,7 @@ Passages:
 {passages}
 Question: {question}"""
 
+
 def answer(question):
     hits = search(question)
     print(f"[debug] best similarity {hits[0]['similarity']:.2f}, page {hits[0]['page']}, cutoff {CUTOFF}")
@@ -43,9 +53,3 @@ if __name__ == "__main__":
         if not question:
             break
         print("\n" + answer(question))
-
-
-
-
-
-
