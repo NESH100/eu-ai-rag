@@ -39,8 +39,28 @@ Reasoning behind each choice: [docs/design-decisions.md](docs/design-decisions.m
 - [x] Embeddings and ChromaDB storage
 - [x] Retrieval from the command line (`query.py`)
 - [x] Cited answers and "Not found in the source." refusal (`answer.py`)
-- [ ] Evaluation: 10 questions are written (`eval_set.py`), but most expected
-      pages and the scoring script are still missing
+- [x] First evaluation on 10 questions (`score.py`)
+- [ ] Complete answers to list questions (v2)
+- [ ] More evaluation questions
+
+## Results
+
+Measured on 10 questions (7 answerable, 3 not) with `python score.py`, using
+gemini-3.5-flash-lite.
+
+| Version | Change | Right page in top 5 | Cutoff correct | Answered or refused correctly |
+|---|---|---|---|---|
+| v1 | Baseline, 1,000-character chunks | 6/7 | 8/10 | 9/10 |
+
+The last column only checks whether a question was answered or refused, not
+whether the answer is complete. Checked by hand, answers to list questions are
+incomplete in v1, because chunks cut through articles:
+
+| Question | In the Act | In the answer |
+|---|---|---|
+| Prohibited practices (Article 5) | 8 practices | 1 |
+| Provider obligations (Article 16) | 12 items | 6 |
+| Deployer obligations (Article 26) | 12 paragraphs | 4 |
 
 ## Known limitations
 
@@ -50,8 +70,10 @@ Reasoning behind each choice: [docs/design-decisions.md](docs/design-decisions.m
     wrongly refused, although the Act covers it.
   - "What is machine learning?" scores 0.59 and passes, so refusing it depends
     on the prompt.
-- **Chunks are cut by length**, so they can start or end mid-sentence.
-- **Answer quality has not been measured yet.**
+- **Chunks are cut by length**, so they can start or end mid-sentence, and long
+  lists are answered only in part (see Results).
+- **The evaluation is small.** Ten questions show problems, but are too few for
+  reliable percentages.
 
 ## Project structure
 
@@ -63,7 +85,8 @@ eu-ai-rag/
 ├── query.py                  Search the stored passages
 ├── answer.py                 Answer a question with page citations
 ├── threshold_test.py         Compare scores to choose the cutoff
-├── eval_set.py               Evaluation questions (in progress)
+├── eval_set.py               Evaluation questions with expected pages
+├── score.py                  Run the evaluation
 ├── llm_hello.py              Check that the Gemini API key works
 ├── prototyping/              Early building-block exercises
 ├── requirements.txt
@@ -108,6 +131,12 @@ To see how questions score against the cutoff:
 
 ```
 python threshold_test.py
+```
+
+To run the evaluation (needs the API key, takes 1 to 2 minutes):
+
+```
+python score.py
 ```
 
 ## Source

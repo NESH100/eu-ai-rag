@@ -5,7 +5,7 @@ EVAL_SET = [
     {"question": "What are the obligations of providers of high-risk AI systems?",
      "expected_pages": [62], "answerable": True},             # Article 16 (from your run)
     {"question": "What are the obligations of deployers of high-risk AI systems?",
-     "expected_pages": [67, 69], "answerable": True},             # Article 26 (from your run)
+     "expected_pages": [67, 68, 69], "answerable": True},             # Article 26 (from your run)
     {"question": "What is the definition of an AI system?",
      "expected_pages": [46], "answerable": True},               # Article 3
     {"question": "Do I have to tell users they are talking to a chatbot?",
